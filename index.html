@@ -16,17 +16,18 @@
 </head>
 <body id="top">
 <header class="wrap bar">
-<a class="brand" href="#top"><img src="assets/images/m.svg" width="36" height="36" alt="Монограмма М">xddprog</a>
-<nav><a href="#projects">Проекты</a><a href="#index">Все работы</a><a href="#about">Обо мне</a></nav>
+
+<nav><a href="#projects">Проекты</a><a href="#index">Каталог</a><a href="#about">Обо мне</a></nav>
 <a class="btn" href="https://github.com/xddprog">GitHub ↗</a>
 </header>
 <main class="wrap">
+<div id="home">
 <section class="hero">
 <div><p class="label"><b>●</b> PYTHON BACKEND DEVELOPER</p>
 <h1>Мариф<br>Магомедов<span>.</span></h1>
 <p class="intro">Разрабатываю сервисы на Python в X5 Tech. Работаю с FastAPI, PostgreSQL и Airflow. На хакатонах делаю приложения с ИИ.</p>
 <a class="btn hot" href="#projects">Смотреть проекты ↓</a></div>
-<img class="heroArt" width="520" height="360" src="assets/images/stack.svg" alt="Схема трёх слоёв приложения">
+<img class="heroArt" width="900" height="900" fetchpriority="high" src="assets/images/marif.webp" alt="Место для фотографии Марифа">
 </section>
 <section id="projects">
 <div class="line"><h2>Проекты <sup id="count"></sup></h2><button id="add" class="btn">＋ Добавить проект</button></div>
@@ -35,13 +36,15 @@
 <div class="line" role="status"><span id="notice"></span><button hidden id="undo">Отменить удаление</button></div>
 <div class="grid"></div><button id="restore">Вернуть исходные карточки</button>
 </section>
-<section id="index"><h2>Все работы</h2>
-<p>У открытых проектов есть ссылка на GitHub. Работы в X5 Tech описаны без внутреннего кода.</p>
+<section id="index"><h2>Каталог проектов</h2>
+<p>Выбери работу, чтобы посмотреть задачу, реализацию и результат.</p>
 <div class="scroll"><table><thead><tr><th rowspan="2" scope="col">№</th><th colspan="2">Проект</th><th colspan="2">Разработка</th></tr>
 <tr><th><button id="sort">Название ↕</button></th><th>Направление</th><th>Язык</th><th>Задача</th></tr></thead><tbody></tbody></table></div></section>
 <section id="about"><h2>Обо мне</h2>
 <h3>Магомедов Мариф Леонардович</h3>
 <ul><li>Москва · НИТУ МИСИС · Прикладная информатика</li><li>БПИ-24-РП-1 · № 16 в списке группы</li><li>Любимые предметы — программирование и базы данных.</li><li>В свободное время играю в футбол и волейбол.</li></ul></section>
+</div>
+<div id="detail" hidden></div>
 </main>
 <footer class="wrap line"><a href="https://github.com/xddprog">@xddprog ↗</a><a href="#top">Наверх ↑</a></footer>
 <dialog aria-labelledby="heading"><form novalidate>
