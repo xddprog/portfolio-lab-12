@@ -88,7 +88,15 @@ const key = 'xddprog.portfolio.v4'
 let items = [...base], filter = 'Все', last, direction = 1
 try {
   const saved = JSON.parse(localStorage.getItem(key))
-  if (Array.isArray(saved)) items = saved
+  // Подгружаем свежие описания из сайта, сохраняя добавленные работы и удаления.
+  if (Array.isArray(saved)) {
+    const custom = saved.filter(p => p.id)
+    const visible = new Set(saved.filter(p => !p.id).map(p => p.image))
+    items = [...custom, ...base.filter(p => visible.has(p.image))]
+  } else {
+    const previous = JSON.parse(localStorage.getItem('xddprog.portfolio.v3'))
+    if (Array.isArray(previous)) items = [...base, ...previous.filter(p => p.id)]
+  }
 } catch { notice.textContent = 'Хранилище недоступно. Изменения действуют до перезагрузки.' }
 
 function save(message) {
@@ -112,7 +120,7 @@ function link(project, text) {
 function card(project) {
   const article = element('article')
   const cover = element('img')
-  cover.src = 'assets/images/' + project.image + '.webp'
+  cover.src = 'assets/images/' + project.image + '.webp?v=oms5'
   cover.alt = 'Макет интерфейса проекта «' + project.title + '»'
   cover.width = 1200
   cover.height = 750
@@ -164,7 +172,7 @@ undo.addEventListener('click',() => {
 })
 $('#restore').addEventListener('click',()=>{
   const missing = base.filter(p=>!items.some(item=>item.title===p.title && item.repo===p.repo))
-  items.push(...missing)
+  items = [...base, ...items.filter(item => item.id)]
   undo.hidden=true
   search.value=''
   save('Восстановлено работ — '+missing.length+'.')
@@ -310,7 +318,7 @@ function route() {
     intro.append(element('small','Рабочий проект. Код закрыт, данные на макете вымышлены.'))
   }
   const image = element('img')
-  image.src = 'assets/images/' + project.image + '.webp'
+  image.src = 'assets/images/' + project.image + '.webp?v=oms5'
   image.alt = 'Макет проекта «'+project.title+'»'
   content.append(intro,image)
   detail.append(back,content)
