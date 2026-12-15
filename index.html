@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мариф Магомедов — Python-разработчик</title>
+<meta name="description" content="Портфолио Марифа Магомедова, студента МИСИС. Сервисы на FastAPI, проекты хакатонов и веб-приложения.">
+<meta property="og:title" content="Мариф Магомедов — портфолио">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Работа в X5 Tech, хакатоны и личные проекты на Python, Go и JavaScript.">
+<meta property="og:url" content="https://xddprog.github.io/portfolio-lab-12/">
+<meta property="og:image" content="https://xddprog.github.io/portfolio-lab-12/assets/images/0.webp">
+<link rel="icon" href="assets/images/m.svg">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/script.js"></script>
+</head>
+<body id="top">
+<header class="wrap bar">
+<a class="brand" href="#top"><img src="assets/images/m.svg" width="36" height="36" alt="Монограмма М">xddprog</a>
+<nav><a href="#projects">Проекты</a><a href="#index">Все работы</a><a href="#about">Обо мне</a></nav>
+<a class="btn" href="https://github.com/xddprog">GitHub ↗</a>
+</header>
+<main class="wrap">
+<section class="hero">
+<div><p class="label"><b>●</b> PYTHON BACKEND DEVELOPER</p>
+<h1>Мариф<br>Магомедов<span>.</span></h1>
+<p class="intro">Разрабатываю сервисы на Python в X5 Tech. Работаю с FastAPI, PostgreSQL и Airflow. На хакатонах делаю приложения с ИИ.</p>
+<a class="btn hot" href="#projects">Смотреть проекты ↓</a></div>
+<img class="heroArt" width="520" height="360" src="assets/images/stack.svg" alt="Схема трёх слоёв приложения">
+</section>
+<section id="projects">
+<div class="line"><h2>Проекты <sup id="count"></sup></h2><button id="add" class="btn">＋ Добавить проект</button></div>
+<div class="line filters"><div id="types"><button aria-pressed="true">Все</button><button>X5 Tech</button><button>Backend</button><button>Хакатоны</button><button>Веб</button></div>
+<input type="search" aria-label="Поиск проектов" placeholder="Поиск по названию или языку"></div>
+<div class="line" role="status"><span id="notice"></span><button hidden id="undo">Отменить удаление</button></div>
+<div class="grid"></div><button id="restore">Вернуть исходные карточки</button>
+</section>
+<section id="index"><h2>Все работы</h2>
+<p>У открытых проектов есть ссылка на GitHub. Работы в X5 Tech описаны без внутреннего кода.</p>
+<div class="scroll"><table><thead><tr><th rowspan="2" scope="col">№</th><th colspan="2">Проект</th><th colspan="2">Разработка</th></tr>
+<tr><th><button id="sort">Название ↕</button></th><th>Направление</th><th>Язык</th><th>Задача</th></tr></thead><tbody></tbody></table></div></section>
+<section id="about"><h2>Обо мне</h2>
+<h3>Магомедов Мариф Леонардович</h3>
+<ul><li>Москва · НИТУ МИСИС · Прикладная информатика</li><li>БПИ-24-РП-1 · № 16 в списке группы</li><li>Любимые предметы — программирование и базы данных.</li><li>В свободное время играю в футбол и волейбол.</li></ul></section>
+</main>
+<footer class="wrap line"><a href="https://github.com/xddprog">@xddprog ↗</a><a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="heading"><form novalidate>
+<div class="line"><h2 id="heading">Новый проект</h2><button type="button" id="close" aria-label="Закрыть">✕</button></div>
+<p>Запись останется в этом браузере. Почта нужна только для проверки формата и не сохраняется.</p>
+<label>Название<input name="title" type="text" required maxlength="45" placeholder="Например, Планировщик"></label>
+<label>Почта автора<input name="email" type="email" required placeholder="name@example.com"></label>
+<div class="fields"><label>Направление<select name="type"><option>Backend</option><option>Хакатоны</option><option>Веб</option></select></label>
+<label>Год<input type="number" name="year" required min="2000" max="2026" placeholder="2026"></label></div>
+<fieldset><legend>Формат</legend><label><input type="radio" name="mode" value="Личный" checked> Личный</label> <label><input type="radio" name="mode" value="Командный"> Командный</label></fieldset>
+<label>Описание<textarea name="info" required maxlength="220" placeholder="Какую задачу решает проект?"></textarea></label>
+<label><input name="agree" type="checkbox" required> Сохранить в этом браузере</label>
+<p role="alert"></p><button class="btn hot" type="submit" disabled>Сохранить проект</button>
+</form></dialog>
+</body></html>
