@@ -86,3 +86,4 @@ article p{font-size:16px}
 @media(max-width:800px){.case,.story{grid-template-columns:100%;gap:16px}.story section{padding:18px 0}.story p{margin-bottom:0}}
 @media(max-width:480px){.bar{gap:4px}.bar .btn{font-size:13px;padding:8px}nav{gap:10px;font-size:13px}.heroArt{aspect-ratio:1.25}}
 @media(max-width:360px){.bar{gap:10px}nav{width:100%;justify-content:space-between;order:2}}
+.stack{margin-top:20px;font-weight:600;line-height:1.75}
